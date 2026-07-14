@@ -5,10 +5,15 @@ import { StackToken } from './StackToken'
 
 export const TILE_SIZE = 72
 const MIN_SCALE = 0.4
-// Reserved space above the board (unscaled) for the column-number row and the Sky-exit button,
-// so they never overlap the Sky pool panel rendered above the Board component.
-const TOP_MARGIN = 112
-const BOTTOM_PAD = 16
+const LABEL_HEIGHT = 18
+const LABEL_GAP = 4
+const SKY_BUTTON_HEIGHT = TILE_SIZE - 8
+const SKY_BUTTON_TOP = -TILE_SIZE + 4
+// Reserved space above the board (unscaled) for the Sky-exit button, so it never overlaps the Sky
+// pool panel rendered above the Board component. Column labels sit below the board instead, where
+// nothing else competes for the space, so they can hug the board edge.
+const TOP_MARGIN = -SKY_BUTTON_TOP + 8
+const BOTTOM_PAD = LABEL_GAP + LABEL_HEIGHT + 8
 
 export function Board({
   board,
@@ -65,7 +70,7 @@ export function Board({
           <div
             key={`col-label-${col}`}
             className="absolute flex items-center justify-center text-xs font-semibold text-slate-400"
-            style={{ left: col * TILE_SIZE, top: -(TILE_SIZE + 28), width: TILE_SIZE, height: 20 }}
+            style={{ left: col * TILE_SIZE, top: size + LABEL_GAP, width: TILE_SIZE, height: LABEL_HEIGHT }}
           >
             {col + 1}
           </div>
@@ -78,9 +83,9 @@ export function Board({
             className="absolute flex items-center justify-center rounded-lg border-2 border-dashed border-sky-300 bg-sky-200/20 text-sky-100 hover:bg-sky-200/40 transition-colors animate-pop"
             style={{
               left: selectedStack.col * TILE_SIZE + 4,
-              top: -TILE_SIZE + 4,
-              width: TILE_SIZE - 8,
-              height: TILE_SIZE - 8,
+              top: SKY_BUTTON_TOP,
+              width: SKY_BUTTON_HEIGHT,
+              height: SKY_BUTTON_HEIGHT,
             }}
           >
             ↑ Sky
