@@ -1,0 +1,52 @@
+import type { GameOverResult, Stats } from '../types'
+
+const RESULT_LABEL: Record<GameOverResult, string> = {
+  'superior-win': 'Superior Win!',
+  win: 'You Win!',
+  loss: 'You Lose',
+}
+
+const RESULT_COLOR: Record<GameOverResult, string> = {
+  'superior-win': 'text-amber-300',
+  win: 'text-emerald-300',
+  loss: 'text-red-300',
+}
+
+export function GameOverModal({
+  score,
+  result,
+  stats,
+  onNewGame,
+}: {
+  score: number
+  result: GameOverResult
+  stats: Stats
+  onNewGame: () => void
+}) {
+  return (
+    <div className="fixed inset-0 z-10 flex items-center justify-center bg-black/60 p-4">
+      <div className="w-full max-w-sm rounded-xl border border-slate-600 bg-slate-800 p-6 text-center shadow-2xl animate-pop">
+        <h2 className={`text-2xl font-bold ${RESULT_COLOR[result]}`}>{RESULT_LABEL[result]}</h2>
+        <p className="mt-2 text-slate-200">
+          You moved <span className="font-bold">{score}</span> of 12 pieces into the Sky.
+        </p>
+        <div className="mt-4 flex justify-center gap-6 text-sm text-slate-400">
+          <div>
+            <div className="text-lg font-bold text-slate-100">{stats.bestScore}</div>
+            <div>Best Score</div>
+          </div>
+          <div>
+            <div className="text-lg font-bold text-slate-100">{stats.gamesPlayed}</div>
+            <div>Games Played</div>
+          </div>
+        </div>
+        <button
+          onClick={onNewGame}
+          className="mt-6 w-full rounded-lg border border-amber-500/60 bg-amber-500/20 px-4 py-2 font-semibold text-amber-200 transition-colors hover:bg-amber-500/35"
+        >
+          New Game
+        </button>
+      </div>
+    </div>
+  )
+}
