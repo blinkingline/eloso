@@ -9,6 +9,7 @@ import { DiceDisplay } from './components/DiceDisplay'
 import { PoolPanel } from './components/PoolPanel'
 import { Controls } from './components/Controls'
 import { GameOverModal } from './components/GameOverModal'
+import { LogPanel } from './components/LogPanel'
 
 const BEAR_EVENT_DELAY_MS = 450
 
@@ -109,6 +110,8 @@ export default function App() {
       </div>
 
       <Controls hasSelection={state.selectedStack !== null} onPass={handlePass} onNewGame={handleNewGame} />
+
+      <LogPanel log={state.log} />
 
       {state.phase === 'game-over' && state.gameOverResult && (
         <GameOverModal score={state.score} result={state.gameOverResult} stats={stats} onNewGame={handleNewGame} />

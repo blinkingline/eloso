@@ -49,6 +49,9 @@ export function loadSavedGame(): GameState | null {
     const parsed: unknown = JSON.parse(raw)
     if (!isValidGameState(parsed)) return null
 
+    // Older saved games predate the log field; default it rather than rejecting the whole save.
+    const log = Array.isArray(parsed.log) ? parsed.log : []
+
     if (parsed.phase === 'bear-turn-animating') {
       return {
         ...parsed,
@@ -58,9 +61,10 @@ export function loadSavedGame(): GameState | null {
         preBearBoardSnapshot: null,
         selectedStack: null,
         legalDestinations: [],
+        log,
       }
     }
-    return parsed
+    return { ...parsed, log }
   } catch {
     return null
   }

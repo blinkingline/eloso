@@ -41,8 +41,10 @@ export interface CaptureOutcome {
   remainingHeight: number
 }
 
+export type BlankReason = 'six' | 'no-bear-stack-empty-cave'
+
 export type BearEvent =
-  | { kind: 'blank'; die: number }
+  | { kind: 'blank'; die: number; reason: BlankReason }
   | { kind: 'move'; die: number; from: Coord; to: Coord; merged: boolean }
   | ({ kind: 'capture'; die: number; at: Coord; from: Coord | null } & CaptureOutcome)
   | { kind: 'spawn'; die: number; col: number; fromCave: number }
@@ -62,6 +64,8 @@ export interface GameState {
   preBearBoardSnapshot: Board | null
   score: number
   gameOverResult: GameOverResult | null
+  /** Human-readable turn-by-turn history, newest last, capped in length — shown in the on-screen log so a confusing turn can be pasted verbatim for debugging. */
+  log: string[]
 }
 
 export interface Stats {

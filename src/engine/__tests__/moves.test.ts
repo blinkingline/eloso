@@ -68,6 +68,7 @@ describe('applyPlayerMove', () => {
       preBearBoardSnapshot: null,
       score: 0,
       gameOverResult: null,
+      log: [],
     }
   }
 

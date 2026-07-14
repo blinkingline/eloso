@@ -47,7 +47,7 @@ export function resolveBearTurn(
 
   for (const die of sorted) {
     if (die === 6) {
-      events.push({ kind: 'blank', die })
+      events.push({ kind: 'blank', die, reason: 'six' })
       continue
     }
 
@@ -61,7 +61,7 @@ export function resolveBearTurn(
     if (bearRows.length === 0) {
       // Empty column: spawn a new stack in the top row from up to 5 Cave pieces.
       if (workingPools.cave === 0) {
-        events.push({ kind: 'blank', die })
+        events.push({ kind: 'blank', die, reason: 'no-bear-stack-empty-cave' })
         continue
       }
       const pulled = Math.min(5, workingPools.cave)

@@ -5,6 +5,10 @@ import { StackToken } from './StackToken'
 
 export const TILE_SIZE = 72
 const MIN_SCALE = 0.4
+// Reserved space above the board (unscaled) for the column-number row and the Sky-exit button,
+// so they never overlap the Sky pool panel rendered above the Board component.
+const TOP_MARGIN = 112
+const BOTTOM_PAD = 16
 
 export function Board({
   board,
@@ -46,16 +50,27 @@ export function Board({
   const skyAvailable = legalDestinations.some((d) => d.kind === 'sky')
 
   return (
-    <div ref={containerRef} className="relative flex-1" style={{ minHeight: size + 48 }}>
+    <div ref={containerRef} className="relative flex-1" style={{ minHeight: size + TOP_MARGIN + BOTTOM_PAD }}>
       <div
-        className="absolute top-1/2 left-1/2"
+        className="absolute left-1/2"
         style={{
+          top: TOP_MARGIN,
           width: size,
           height: size,
-          transform: `translate(-50%, -50%) scale(${scale})`,
-          transformOrigin: 'center center',
+          transform: `translate(-50%, 0) scale(${scale})`,
+          transformOrigin: 'top center',
         }}
       >
+        {Array.from({ length: BOARD_SIZE }, (_, col) => (
+          <div
+            key={`col-label-${col}`}
+            className="absolute flex items-center justify-center text-xs font-semibold text-slate-400"
+            style={{ left: col * TILE_SIZE, top: -(TILE_SIZE + 28), width: TILE_SIZE, height: 20 }}
+          >
+            {col + 1}
+          </div>
+        ))}
+
         {skyAvailable && selectedStack && (
           <button
             aria-label="Move into the Sky"

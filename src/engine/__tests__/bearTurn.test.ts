@@ -77,7 +77,7 @@ describe('resolveBearTurn — Basic (1 stack in column)', () => {
     const result = resolveBearTurn(board, pools(), [6], noRoll)
 
     expect(result.board[1][2]).toEqual({ owner: 'bear', height: 2 })
-    expect(result.events).toEqual([{ kind: 'blank', die: 6 }])
+    expect(result.events).toEqual([{ kind: 'blank', die: 6, reason: 'six' }])
   })
 })
 
@@ -96,7 +96,7 @@ describe('resolveBearTurn — Empty Column', () => {
     const result = resolveBearTurn(board, pools({ cave: 0 }), [2], noRoll)
 
     expect(result.board[0][1]).toBeNull()
-    expect(result.events).toEqual([{ kind: 'blank', die: 2 }])
+    expect(result.events).toEqual([{ kind: 'blank', die: 2, reason: 'no-bear-stack-empty-cave' }])
   })
 
   it('captures immediately if the spawn lands on a player stack', () => {

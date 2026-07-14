@@ -2,6 +2,14 @@ import type { Board, Destination, GameOverResult, GameState } from '../types'
 import { buildInitialBoard, rollD6, type RollFn } from './setup'
 import { getLegalDestinations, applyPlayerMove } from './moves'
 import { resolveBearTurn } from './bearTurn'
+import { describeBearEvent, describePlayerMove } from './describe'
+
+const MAX_LOG_LINES = 400
+
+function appendLog(log: string[], entries: string[]): string[] {
+  const next = [...log, ...entries]
+  return next.length > MAX_LOG_LINES ? next.slice(next.length - MAX_LOG_LINES) : next
+}
 
 export type GameAction =
   | { type: 'NEW_GAME' }
@@ -24,6 +32,7 @@ export function freshInitialState(): GameState {
     preBearBoardSnapshot: null,
     score: 0,
     gameOverResult: null,
+    log: [],
   }
 }
 
@@ -66,22 +75,32 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
 
     case 'MOVE_STACK': {
       if (state.phase !== 'player-turn' || !state.selectedStack) return state
+      const from = state.selectedStack
+      const movedStack = state.board[from.row][from.col]
       const moved = applyPlayerMove(state, action.destination)
+      const moveLog = movedStack ? [describePlayerMove(movedStack, from, action.destination)] : []
 
       if (countPlayerOnBoard(moved.board) === 0) {
         const score = moved.pools.sky
+        const result = computeGameOverResult(score)
         return {
           ...moved,
           turn: 'bear',
           phase: 'game-over',
           score,
-          gameOverResult: computeGameOverResult(score),
+          gameOverResult: result,
+          log: appendLog(state.log, [...moveLog, `Game over — score ${score} (${result}).`]),
         }
       }
 
       const diceCount = moved.lastMovedStackHeight ?? 0
       const dice = rollBearDice(diceCount, rollD6)
       const { board, pools, events } = resolveBearTurn(moved.board, moved.pools, dice, rollD6)
+      const sortedDice = [...dice].sort((a, b) => a - b)
+      const diceLog =
+        dice.length > 0
+          ? [`Bear rolls: ${sortedDice.join(', ')}`, ...events.map((e) => `  ${describeBearEvent(e)}`)]
+          : []
 
       return {
         ...moved,
@@ -92,6 +111,7 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
         bearEventIndex: 0,
         phase: 'bear-turn-animating',
         turn: 'bear',
+        log: appendLog(state.log, [...moveLog, ...diceLog]),
       }
     }
 
@@ -106,15 +126,17 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
 
       if (countPlayerOnBoard(state.board) === 0) {
         const score = state.pools.sky
+        const result = computeGameOverResult(score)
         return {
           ...state,
           phase: 'game-over',
           turn: 'player',
           score,
-          gameOverResult: computeGameOverResult(score),
+          gameOverResult: result,
           bearEventQueue: [],
           bearEventIndex: 0,
           preBearBoardSnapshot: null,
+          log: appendLog(state.log, [`Game over — score ${score} (${result}).`]),
         }
       }
 
