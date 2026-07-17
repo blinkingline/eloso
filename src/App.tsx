@@ -9,7 +9,6 @@ import { DiceDisplay } from './components/DiceDisplay'
 import { PoolPanel } from './components/PoolPanel'
 import { Controls } from './components/Controls'
 import { GameOverModal } from './components/GameOverModal'
-import { LogPanel } from './components/LogPanel'
 
 const BEAR_EVENT_DELAY_MS = 450
 
@@ -83,9 +82,19 @@ export default function App() {
   }
 
   return (
-    <div className="flex min-h-screen flex-col items-center gap-4 bg-gradient-to-b from-slate-900 via-slate-800 to-slate-900 p-4 text-sky-50">
+    <div className="flex min-h-screen flex-col items-center gap-2 bg-gradient-to-b from-slate-900 via-slate-800 to-slate-900 p-2 text-sky-50">
       <header className="flex w-full max-w-3xl items-center justify-between">
-        <h1 className="text-2xl font-bold tracking-wide">El Oso</h1>
+        <div className="flex items-baseline gap-2">
+          <h1 className="text-2xl font-bold tracking-wide">El Oso</h1>
+          <a
+            href="/el-oso-rules.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-xs font-semibold text-sky-300 underline underline-offset-2 hover:text-sky-200"
+          >
+            Rules
+          </a>
+        </div>
         <div className="flex gap-3">
           <PoolPanel label="Best" count={stats.bestScore} tone="neutral" />
           <PoolPanel label="Games" count={stats.gamesPlayed} tone="neutral" />
@@ -96,7 +105,7 @@ export default function App() {
 
       {isAnimating && <DiceDisplay dice={dice} activeIndex={activeDiceIndex} />}
 
-      <div className="flex w-full max-w-3xl items-center justify-center gap-4">
+      <div className="flex w-full max-w-3xl flex-1 items-center justify-center gap-4">
         <PoolPanel label="Pit" count={state.pools.pit} tone="player" />
         <Board
           board={displayedBoard}
@@ -110,8 +119,6 @@ export default function App() {
       </div>
 
       <Controls hasSelection={state.selectedStack !== null} onPass={handlePass} onNewGame={handleNewGame} />
-
-      <LogPanel log={state.log} />
 
       {state.phase === 'game-over' && state.gameOverResult && (
         <GameOverModal score={state.score} result={state.gameOverResult} stats={stats} onNewGame={handleNewGame} />
