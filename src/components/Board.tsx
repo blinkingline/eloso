@@ -55,11 +55,15 @@ export function Board({
   const skyAvailable = legalDestinations.some((d) => d.kind === 'sky')
 
   return (
-    <div ref={containerRef} className="relative flex-1" style={{ minHeight: size + TOP_MARGIN + BOTTOM_PAD }}>
+    <div
+      ref={containerRef}
+      className="relative flex-1"
+      style={{ minHeight: (size + TOP_MARGIN + BOTTOM_PAD) * scale }}
+    >
       <div
         className="absolute left-1/2"
         style={{
-          top: TOP_MARGIN,
+          top: TOP_MARGIN * scale,
           width: size,
           height: size,
           transform: `translate(-50%, 0) scale(${scale})`,

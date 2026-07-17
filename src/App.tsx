@@ -105,7 +105,7 @@ export default function App() {
 
       {isAnimating && <DiceDisplay dice={dice} activeIndex={activeDiceIndex} />}
 
-      <div className="flex w-full max-w-3xl flex-1 items-center justify-center gap-4">
+      <div className="flex w-full max-w-3xl items-center justify-center gap-4">
         <PoolPanel label="Pit" count={state.pools.pit} tone="player" />
         <Board
           board={displayedBoard}
