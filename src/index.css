@@ -1,10 +1,10 @@
+@import './vendor/geebkit/theme.css';
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 body {
   margin: 0;
-  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
 }
 
 @keyframes roll {
