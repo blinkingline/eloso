@@ -46,6 +46,12 @@ export function GameOverModal({
         >
           New Game
         </button>
+        <a
+          href="https://games.geeb.us"
+          className="mt-3 block w-full rounded-lg border border-slate-500 px-4 py-2 text-center font-semibold text-slate-300 transition-colors hover:bg-slate-700"
+        >
+          ← Back to Games Hub
+        </a>
       </div>
     </div>
   )
