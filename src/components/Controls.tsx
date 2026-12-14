@@ -12,13 +12,13 @@ export function Controls({
       <button
         onClick={onPass}
         disabled={!hasSelection}
-        className="rounded-lg border border-amber-500/60 bg-amber-500/10 px-4 py-2 text-sm font-semibold text-amber-200 transition-colors hover:bg-amber-500/25 disabled:cursor-not-allowed disabled:opacity-30"
+        className="btn"
       >
         Pass (move 0)
       </button>
       <button
         onClick={onNewGame}
-        className="rounded-lg border border-slate-500/60 bg-slate-500/10 px-4 py-2 text-sm font-semibold text-slate-200 transition-colors hover:bg-slate-500/25"
+        className="btn alt"
       >
         New Game
       </button>
