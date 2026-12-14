@@ -8,6 +8,7 @@ import { Board } from './components/Board'
 import { DiceDisplay } from './components/DiceDisplay'
 import { PoolPanel } from './components/PoolPanel'
 import { Controls } from './components/Controls'
+import { reportSolo } from './vendor/geebkit/client'
 import { GameOverModal } from './components/GameOverModal'
 
 const BEAR_EVENT_DELAY_MS = 450
@@ -15,6 +16,8 @@ const BEAR_EVENT_DELAY_MS = 450
 function isDieEvent(event: BearEvent): event is Extract<BearEvent, { die: number }> {
   return 'die' in event
 }
+
+const HUB = location.hostname.endsWith('geeb.us') ? 'https://games.geeb.us' : ''
 
 export default function App() {
   const [state, dispatch] = useReducer(gameReducer, undefined, () => loadSavedGame() ?? freshInitialState())
@@ -53,6 +56,7 @@ export default function App() {
     if (recordedRef.current) return
     recordedRef.current = true
     setStats(recordGame(state.score))
+    reportSolo(HUB, { game: 'eloso', outcome: state.gameOverResult === 'loss' ? 'lost' : 'won', score: state.score, detail: `${state.gameOverResult === 'superior-win' ? 'Superior win' : state.gameOverResult === 'win' ? 'Win' : 'Loss'}: ${state.score} of 12 pieces moved into the Sky.` })
   }, [state.phase, state.score])
 
   const isAnimating = state.phase === 'bear-turn-animating'
