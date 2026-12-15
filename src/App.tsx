@@ -47,16 +47,18 @@ export default function App() {
     }
   }, [state])
 
+  const [soloId, setSoloId] = useState('') // the hub's id for the finished run, for the BGG button
   // Record the finished game's score exactly once per game-over transition.
   useEffect(() => {
     if (state.phase !== 'game-over') {
+      setSoloId('')
       recordedRef.current = false
       return
     }
     if (recordedRef.current) return
     recordedRef.current = true
     setStats(recordGame(state.score))
-    reportSolo(HUB, { game: 'eloso', outcome: state.gameOverResult === 'loss' ? 'lost' : 'won', score: state.score, detail: `${state.gameOverResult === 'superior-win' ? 'Superior win' : state.gameOverResult === 'win' ? 'Win' : 'Loss'}: ${state.score} of 12 pieces moved into the Sky.` })
+    setSoloId(reportSolo(HUB, { game: 'eloso', outcome: state.gameOverResult === 'loss' ? 'lost' : 'won', score: state.score, detail: `${state.gameOverResult === 'superior-win' ? 'Superior win' : state.gameOverResult === 'win' ? 'Win' : 'Loss'}: ${state.score} of 12 pieces moved into the Sky.` }))
   }, [state.phase, state.score])
 
   const isAnimating = state.phase === 'bear-turn-animating'
@@ -125,7 +127,7 @@ export default function App() {
       <Controls hasSelection={state.selectedStack !== null} onPass={handlePass} onNewGame={handleNewGame} />
 
       {state.phase === 'game-over' && state.gameOverResult && (
-        <GameOverModal score={state.score} result={state.gameOverResult} stats={stats} onNewGame={handleNewGame} />
+        <GameOverModal score={state.score} result={state.gameOverResult} stats={stats} onNewGame={handleNewGame} soloId={soloId} />
       )}
     </div>
   )

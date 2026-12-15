@@ -1,4 +1,5 @@
 import type { GameOverResult, Stats } from '../types'
+import { SoloBgg } from './SoloBgg'
 
 const RESULT_LABEL: Record<GameOverResult, string> = {
   'superior-win': 'Superior Win!',
@@ -17,11 +18,13 @@ export function GameOverModal({
   result,
   stats,
   onNewGame,
+  soloId,
 }: {
   score: number
   result: GameOverResult
   stats: Stats
   onNewGame: () => void
+  soloId: string
 }) {
   return (
     <div className="fixed inset-0 z-10 flex items-center justify-center bg-black/60 p-4">
@@ -40,6 +43,7 @@ export function GameOverModal({
             <div>Games Played</div>
           </div>
         </div>
+        <div className="mt-4"><SoloBgg game="eloso" id={soloId} objectId={371926} summary={`El Oso, played solo. ${RESULT_LABEL[result]} ${score} of 12 pieces in the Sky.`} /></div>
         <button
           onClick={onNewGame}
           className="btn mt-6 w-full"
